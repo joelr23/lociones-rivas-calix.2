@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lociones Rivas Calix</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- RESET Y BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f6f2;
+            color: #1e1e2a;
+            padding-top: 70px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo i {
+            color: #e0a96d;
+            margin-right: 8px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        nav a:hover {
+            color: #e0a96d;
+        }
+        nav a.active {
+            color: #e0a96d;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.6rem;
+            color: #fff;
+            transition: transform 0.2s;
+        }
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        .cart-icon .badge {
+            position: absolute;
+            top: -10px;
+            right: -14px;
+            background: #e0a96d;
+            color: #1a1a2e;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            background: linear-gradient(135deg, #2d1b3d, #1a1a2e);
+            color: #fff;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .hero h1 span {
+            color: #e0a96d;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* ---------- FILTROS ---------- */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .filter-bar button {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 40px;
+            background: #eae6df;
+            color: #1e1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 0.95rem;
+        }
+        .filter-bar button.active {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        .filter-bar button:hover {
+            transform: scale(1.05);
+            background: #d4cfc5;
+        }
+        .filter-bar button.active:hover {
+            background: #2d2d4a;
+        }
+
+        /* ---------- PRODUCTOS ---------- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 20px;
+            flex: 1;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .section-title span {
+            color: #e0a96d;
+            font-weight: 600;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+        .product-image {
+            height: 180px;
+            background: #eae6df;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-image .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-info {
+            padding: 18px 16px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-info .category-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .product-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .product-info .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e0a96d;
+            margin: 6px 0 8px;
+        }
+        .product-info .description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        /* Selector de tipo */
+        .type-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .type-selector label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #333;
+        }
+        .type-selector select {
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            background: #f9f8f5;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+        }
+        .type-selector select:focus {
+            border-color: #e0a96d;
+        }
+
+        .btn-add {
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            padding: 11px 0;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-add:hover {
+            background: #2d2d4a;
+            transform: scale(1.02);
+        }
+
+        /* ---------- CARRITO SIDEBAR ---------- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        .cart-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 90vw;
+            height: 100%;
+            background: #fff;
+            z-index: 3000;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+            padding: 30px 25px;
+            transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-sidebar .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .cart-sidebar .cart-header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        .cart-sidebar .cart-header h2 i {
+            color: #e0a96d;
+            margin-right: 8px;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+        .close-cart:hover {
+            color: #1a1a2e;
+        }
+        .cart-items {
+            flex: 1;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+            overflow-y: auto;
+        }
+        .cart-items li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0ede8;
+            gap: 10px;
+        }
+        .cart-items li .item-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .cart-items li .item-name {
+            font-weight: 500;
+        }
+        .cart-items li .item-variant {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .cart-items li .item-price {
+            font-size: 0.9rem;
+            color: #e0a96d;
+            font-weight: 600;
+        }
+        .cart-items li .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-items li .item-qty button {
+            background: #f0ede8;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .cart-items li .item-qty button:hover {
+            background: #ddd;
+        }
+        .cart-items li .item-qty span {
+            min-width: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .cart-items li .remove-item {
+            background: none;
+            border: none;
+            color: #b33;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0 4px;
+        }
+        .cart-items li .remove-item:hover {
+            color: #d00;
+        }
+        .cart-total {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .cart-total span:last-child {
+            color: #e0a96d;
+        }
+        .cart-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cart-actions button {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 1rem;
+            min-width: 100px;
+        }
+        .btn-clear {
+            background: #f0ede8;
+            color: #1a1a2e;
+        }
+        .btn-clear:hover {
+            background: #e0dbd4;
+        }
+        .btn-checkout {
+            background: #e0a96d;
+            color: #1a1a2e;
+        }
+        .btn-checkout:hover {
+            background: #d49b5e;
+            transform: scale(1.02);
+        }
+        .cart-empty {
+            text-align: center;
+            color: #999;
+            padding: 40px 0;
+            font-size: 1.1rem;
+        }
+        .cart-empty i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        /* ---------- FOOTER / CONTACTO ---------- */
+        .footer {
+            background: #1a1a2e;
+            color: #ddd;
+            padding: 30px 20px;
+            margin-top: 40px;
+            text-align: center;
+            border-top: 3px solid #e0a96d;
+        }
+        .footer .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+        .footer .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        .footer .contact-item i {
+            color: #e0a96d;
+            font-size: 1.3rem;
+        }
+        .footer .contact-item a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer .contact-item a:hover {
+            color: #e0a96d;
+        }
+        .footer .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 5px;
+        }
+        .footer .whatsapp-btn:hover {
+            background: #1ebe5d;
+            transform: scale(1.05);
+        }
+        .footer .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ---------- MODAL DE PAGO ---------- */
+        .payment-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .payment-modal-overlay.active {
+            display: flex;
+        }
+        .payment-modal {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 520px;
+            width: 90%;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeInUp 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .payment-modal .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        .payment-modal .close-modal:hover {
+            color: #1a1a2e;
+        }
+        .payment-modal h2 {
+            font-weight: 300;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+        .payment-modal h2 i {
+            color: #e0a96d;
+            margin-right: 10px;
+        }
+
+        .payment-modal .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .payment-modal .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #f8f6f2;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border 0.3s, background 0.3s;
+            font-weight: 500;
+        }
+        .payment-modal .payment-options label:hover {
+            background: #f0ede8;
+        }
+        .payment-modal .payment-options input[type="radio"] {
+            accent-color: #e0a96d;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .payment-modal .payment-options label.selected {
+            border-color: #e0a96d;
+            background: #fcf7f0;
+        }
+
+        .payment-modal .deposit-info {
+            background: #f8f6f2;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .payment-modal .deposit-info.active {
+            display: block;
+        }
+        .payment-modal .deposit-info p {
+            margin: 4px 0;
+            font-size: 0.95rem;
+        }
+        .payment-modal .deposit-info .account-number {
+            font-weight: 700;
+            color: #1a1a2e;
+            background: #eae6df;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .payment-modal .file-upload {
+            margin: 15px 0 20px;
+            display: none;
+        }
+        .payment-modal .file-upload.active {
+            display: block;
+        }
+        .payment-modal .file-upload label {
+            display: block;
+            padding: 14px;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.3s, background 0.3s;
+            font-weight: 500;
+            color: #555;
+        }
+        .payment-modal .file-upload label:hover {
+            border-color: #e0a96d;
+            background: #fcf7f0;
+        }
+        .payment-modal .file-upload label i {
+            margin-right: 8px;
+        }
+        .payment-modal .file-upload input[type="file"] {
+            display: none;
+        }
+        .payment-modal .file-upload .file-name {
+            font-size: 0.9rem;
+            color: #1a1a2e;
+            margin-top: 6px;
+            display: none;
+        }
+        .payment-modal .file-upload .file-name.active {
+            display: block;
+        }
+
+        .payment-modal .total-amount {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .payment-modal .total-amount span {
+            font-weight: 700;
+            color: #e0a96d;
+            font-size: 1.4rem;
+        }
+
+        .payment-modal .btn-confirm-payment {
+            width: 100%;
+            padding: 14px;
+            background: #e0a96d;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .payment-modal .btn-confirm-payment:hover {
+            background: #d49b5e;
+            transform: scale(1.02);
+        }
+        .payment-modal .btn-confirm-payment i {
+            margin-right: 8px;
+        }
+
+        .payment-modal .error-msg {
+            color: #d00;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: none;
+        }
+        .payment-modal .error-msg.active {
+            display: block;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            nav a {
+                font-size: 0.85rem;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 40px 20px;
+            }
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100vw;
+                right: -110%;
+            }
+            .cart-sidebar.open {
+                right: 0;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+            .product-image {
+                height: 140px;
+            }
+            .product-info h3 {
+                font-size: 0.95rem;
+            }
+            .btn-add {
+                font-size: 0.8rem;
+                padding: 9px 0;
+            }
+            .type-selector select {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+            .footer .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .payment-modal {
+                padding: 30px 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .filter-bar button {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            .payment-modal .payment-options label {
+                font-size: 0.9rem;
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-spa"></i> Lociones Rivas Calix
+        </div>
+        <nav>
+            <a id="filterAll" class="active">Todos</a>
+            <a id="filterDama">Dama</a>
+            <a id="filterCaballero">Caballero</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <h1>Bienvenidos a <span>Lociones Rivas Calix</span></h1>
+        <p>Las fragancias más exclusivas para dama y caballero</p>
+    </section>
+
+    <!-- ============ FILTROS ============ -->
+    <div class="container" style="padding-top:0;">
+        <div class="filter-bar">
+            <button class="active" data-filter="all">Todos</button>
+            <button data-filter="dama">Dama</button>
+            <button data-filter="caballero">Caballero</button>
+        </div>
+    </div>
+
+    <!-- ============ PRODUCTOS ============ -->
+    <div class="container" id="productos">
+        <h2 class="section-title">Nuestro <span>Catálogo</span></h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- ============ CARRITO ============ -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Carrito</h2>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <ul class="cart-items" id="cartItemsList">
+            <li class="cart-empty">
+                <i class="fas fa-box-open"></i>
+                Tu carrito está vacío
+            </li>
+        </ul>
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">Lps. 0.00</span>
+        </div>
+        <div class="cart-actions">
+            <button class="btn-clear" id="clearCartBtn"><i class="fas fa-trash-alt"></i> Vaciar</button>
+            <button class="btn-checkout" id="checkoutBtn"><i class="fas fa-credit-card"></i> Comprar</button>
+        </div>
+    </div>
+
+    <!-- ============ MODAL DE PAGO ============ -->
+    <div class="payment-modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <button class="close-modal" id="closePaymentModal">&times;</button>
+            <h2><i class="fas fa-hand-holding-usd"></i> Opciones de Pago</h2>
+
+            <div class="payment-options">
+                <label class="selected" id="labelEfectivo">
+                    <input type="radio" name="paymentMethod" value="efectivo" checked />
+                    <i class="fas fa-hand-holding-heart" style="color:#e0a96d;"></i> Efectivo al momento de la entrega
+                </label>
+                <label id="labelDeposito">
+                    <input type="radio" name="paymentMethod" value="deposito" />
+                    <i class="fas fa-university" style="color:#e0a96d;"></i> Depósito / Transferencia bancaria
+                </label>
+            </div>
+
+            <div class="deposit-info" id="depositInfo">
+                <p><strong>Banco Atlántida</strong></p>
+                <p><span class="account-number">1001 2005 1972</span></p>
+                <p style="font-size:0.85rem; color:#777; margin-top:5px;">A nombre de: <strong>Lociones Rivas Calix</strong></p>
+            </div>
+
+            <!-- Subir comprobante (solo visible si elige depósito) -->
+            <div class="file-upload" id="fileUpload">
+                <label for="receiptUpload">
+                    <i class="fas fa-cloud-upload-alt"></i> Subir comprobante de pago
+                </label>
+                <input type="file" id="receiptUpload" accept="image/*,.pdf,.doc,.docx" />
+                <div class="file-name" id="fileName">No se ha seleccionado archivo</div>
+            </div>
+
+            <div class="total-amount">
+                Total a pagar: <span id="modalTotal">Lps. 0.00</span>
+            </div>
+
+            <div class="error-msg" id="errorMsg">⚠️ Por favor, sube el comprobante de pago.</div>
+
+            <button class="btn-confirm-payment" id="confirmPaymentBtn">
+                <i class="fas fa-check-circle"></i> Confirmar pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER / CONTACTO ============ -->
+    <footer class="footer">
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+50497440841">+504 9744-0841</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+50496971294">+504 9697-1294</a>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <a href="https://wa.me/50497440841" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+        <a href="https://wa.me/50497440841" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Contáctanos por WhatsApp
+        </a>
+        <div class="copyright">
+            &copy; 2026 Lociones Rivas Calix. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // ================================================================
+        //  DATOS DEL CATÁLOGO (solo Dama y Caballero)
+        // ================================================================
+
+        const damaNames = [
+            "CH Carolina Herrera", "212 Clasica C.H", "212 Sexy C.H", "Carolina Herrera Clasica",
+            "212 VIP C.H", "Can Can P.H", "Heiress P.H", "Paris Hilton Clasica",
+            "Perry Ellis Red", "Perry Ellis Portafolio", "Perry Ellis 360", "Perry Ellis 18",
+            "5° Avenida", "Fantasy B.S", "Versace Cristal", "Diesel Plus Plus",
+            "Live JLO", "Glow JLO", "Nina Ricci Clasica", "Amor Amor",
+            "Rumba Clasica", "Escada Moon Sparcle", "Lolita Clasica", "Meow Katy Perry",
+            "Light Blue D&G", "The One D&G", "Curve Crush", "Curve Clasica",
+            "Polo Rosada 2", "Love V.S", "Vainilla V.S", "Pure Seduction V.S",
+            "Coco Niuth V.S", "La Vida Es Bella", "Tommy Girl", "Organza Givenchy",
+            "Lacoste Pour Femme", "Lacoste Toch Pink", "Lolita L. Chocolate", "Diamante Blanco",
+            "Red Door", "Eternity C.K", "Euphoria C.K", "Paloma Picazo",
+            "Guess Clasica", "Guess Gold", "Swiss Army", "Coco Chanel",
+            "Chanel #5", "Coco Mademoiselle", "Angel y Demonios"
+        ];
+
+        const caballeroNames = [
+            "Azzaro Chrome", "Azzaro Clasica", "Bleu Chanel", "Joop Clasica",
+            "Lapidus Clasica", "Cool Water", "Perry Ellis 360", "Perry Ellis 18",
+            "Perry Ellis Red", "CH Carolina Herrera", "212 VIP C.H", "212 Clasica C.H",
+            "212 Sexy C.H", "Black Code G.A.", "Hugo Boss Clasica", "Boss 98",
+            "Diesel Zero Plus", "Diesel Plus Plus", "Diesel Brava", "Elixir de Jean Paul",
+            "Acqua Di Gio G.A", "Tommy Clasica", "Nautica Clasica", "Curve Crush",
+            "Curve Clasica", "Dolce Gabbana Clasica", "Ligth Blue D&G", "The One D&G",
+            "Lacoste Pour Homme", "Lacoste Roja 2004", "Lacoste Essential", "Lacoste Blanca",
+            "Lacoste Red 2012", "Secreto A.B.", "Blue Seduccion A.B.", "Abercrombie Fitch",
+            "Pi Givenchy", "Fahrenheit C.D.", "Play Boy VIP", "Eternity C.K.",
+            "Euphoria C.K.", "One C.K.", "Oscar de la Renta", "Jean Paul Clasica",
+            "Cold Benneton", "Swiss Army", "One Million P.R.", "Invictus P.R.",
+            "Polo Blue", "Polo Sport", "Intense D&G",
+            "Salvaje C.D.", "Obseccion C.K.", "Adidas Team", "Eros de Versace",
+            "Lacoste Verde", "Lacoste Azul", "Lacoste Negra", "Gentleman Givenchy",
+            "Eros Versace Energy", "Aramis Clasica", "Star Walker", "Versace Pour Homme",
+            "Erba Pura", "XY Hugo Boss", "Santos de Cartier", "Ferrari Black",
+            "Absolu Aventus", "Honor y Gloria", "212 VIP Black C.H", "9PM Rebel",
+            "Acqua Bulgari", "Allure Chanel", "Bharara King", "Kenneth Cole Black",
+            "Sensus", "Azzaro Wanted", "Invictus Victory P.R.", "212 Heros C.H",
+            "Escandal J.P", "Dylan Blue Versace", "Oumo Valentino", "Toy Boy Moschino",
+            "Yves Saint Lauren", "Club de Nuit", "Baccarat Rouge", "Tobaco Vainilla T.F",
+            "Flame de Versace", "9. PM Afnan", "Santal 33", "Mandarin Sky Armaf",
+            "Dior Pour Homme"
+        ];
+
+        // Construimos el array de productos solo con Dama y Caballero
+        const products = [];
+
+        function addProducts(names, category, emoji) {
+            names.forEach((name) => {
+                products.push({
+                    id: products.length + 1,
+                    name: name,
+                    category: category,
+                    priceNormal: 350,
+                    priceDoble: 500,
+                    emoji: emoji,
+                    description: `Fragancia exclusiva para ${category}.`
+                });
+            });
+        }
+
+        addProducts(damaNames, 'dama', '🌸');
+        addProducts(caballeroNames, 'caballero', '👔');
+
+        // ================================================================
+        //  LISTA DE IMÁGENES DE PERFUMES (fotografías reales de botellas)
+        // ================================================================
+        const perfumeImages = [
+            'https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1523293182086-5b3f6a4b6d9e?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1589465871737-7d9f9b9e8f3c?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1523293182086-5b3f6a4b6d9e?w=300&h=200&fit=crop',
+            'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&h=200&fit=crop'
+        ];
+
+        // ================================================================
+        //  ESTADO DEL CARRITO
+        // ================================================================
+        let cart = [];
+
+        // ================================================================
+        //  DOM REFERENCIAS
+        // ================================================================
+        const productsGrid = document.getElementById('productsGrid');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const filterButtons = document.querySelectorAll('.filter-bar button');
+        const filterNavLinks = {
+            all: document.getElementById('filterAll'),
+            dama: document.getElementById('filterDama'),
+            caballero: document.getElementById('filterCaballero')
+        };
+
+        // Modal de pago
+        const paymentModal = document.getElementById('paymentModal');
+        const closePaymentModal = document.getElementById('closePaymentModal');
+        const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+        const modalTotal = document.getElementById('modalTotal');
+        const depositInfo = document.getElementById('depositInfo');
+        const fileUpload = document.getElementById('fileUpload');
+        const receiptInput = document.getElementById('receiptUpload');
+        const fileName = document.getElementById('fileName');
+        const errorMsg = document.getElementById('errorMsg');
+        const radioEfectivo = document.querySelector('input[name="paymentMethod"][value="efectivo"]');
+        const radioDeposito = document.querySelector('input[name="paymentMethod"][value="deposito"]');
+        const labelEfectivo = document.getElementById('labelEfectivo');
+        const labelDeposito = document.getElementById('labelDeposito');
+
+        let currentFilter = 'all';
+        let selectedPaymentMethod = 'efectivo';
+
+        // ================================================================
+        //  RENDER PRODUCTOS CON IMÁGENES DE PERFUMES
+        // ================================================================
+        function renderProducts(filter = 'all') {
+            const filtered = filter === 'all' ? 
+                products.filter(p => p.category === 'dama' || p.category === 'caballero') : 
+                products.filter(p => p.category === filter);
+            
+            productsGrid.innerHTML = '';
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `<p style="text-align:center; padding:40px; color:#999;">No hay productos en esta categoría.</p>`;
+                return;
+            }
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+
+                // --- Imagen de perfume (fotografía real) ---
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'product-image';
+                const img = document.createElement('img');
+                const imageIndex = (p.id - 1) % perfumeImages.length;
+                img.src = perfumeImages[imageIndex];
+                img.alt = p.name;
+                img.loading = 'lazy';
+                imgDiv.appendChild(img);
+
+                // Badge de categoría (sobre la imagen)
+                const badge = document.createElement('div');
+                badge.className = 'category-badge';
+                badge.innerHTML = `${p.emoji} ${p.category.toUpperCase()}`;
+                imgDiv.appendChild(badge);
+
+                // --- Info del producto ---
+                const info = document.createElement('div');
+                info.className = 'product-info';
+
+                const catTag = document.createElement('div');
+                catTag.className = 'category-tag';
+                catTag.textContent = p.category.toUpperCase();
+
+                const name = document.createElement('h3');
+                name.textContent = p.name;
+
+                // Selector de tipo
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'type-selector';
+                const label = document.createElement('label');
+                label.textContent = 'Tipo:';
+                const select = document.createElement('select');
+                select.dataset.productId = p.id;
+                const opt1 = document.createElement('option');
+                opt1.value = 'normal';
+                opt1.textContent = 'Normal (Lps. 350)';
+                const opt2 = document.createElement('option');
+                opt2.value = 'doble';
+                opt2.textContent = 'Doble esencia (Lps. 500)';
+                select.appendChild(opt1);
+                select.appendChild(opt2);
+                select.value = 'normal';
+                typeDiv.appendChild(label);
+                typeDiv.appendChild(select);
+
+                const priceDisplay = document.createElement('div');
+                priceDisplay.className = 'price';
+                priceDisplay.id = `price-${p.id}`;
+                priceDisplay.textContent = `Lps. ${p.priceNormal.toFixed(2)}`;
+
+                select.addEventListener('change', function() {
+                    const val = this.value;
+                    const price = val === 'normal' ? p.priceNormal : p.priceDoble;
+                    document.getElementById(`price-${p.id}`).textContent = `Lps. ${price.toFixed(2)}`;
+                });
+
+                const desc = document.createElement('div');
+                desc.className = 'description';
+                desc.textContent = p.description;
+
+                const btn = document.createElement('button');
+                btn.className = 'btn-add';
+                btn.innerHTML = '<i class="fas fa-plus"></i> Agregar';
+                btn.dataset.id = p.id;
+                btn.addEventListener('click', () => {
+                    const variant = select.value;
+                    const price = variant === 'normal' ? p.priceNormal : p.priceDoble;
+                    addToCart(p.id, variant, price);
+                });
+
+                info.append(catTag, name, priceDisplay, typeDiv, desc, btn);
+                card.append(imgDiv, info);
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // ================================================================
+        //  FUNCIONES CARRITO
+        // ================================================================
+        function addToCart(productId, variant, price) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId && item.variant === variant);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    variant: variant === 'normal' ? 'Normal' : 'Doble esencia',
+                    price: price,
+                    quantity: 1
+                });
+            }
+            updateCartUI();
+            openCart();
+        }
+
+        function removeFromCart(productId, variant) {
+            const index = cart.findIndex(item => item.id === productId && item.variant === variant);
+            if (index !== -1) {
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity -= 1;
+                } else {
+                    cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        function deleteFromCart(productId, variant) {
+            cart = cart.filter(item => !(item.id === productId && item.variant === variant));
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (confirm('¿Vaciar el carrito?')) {
+                cart = [];
+                updateCartUI();
+            }
+        }
+
+        function getTotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        }
+
+        function getTotalItems() {
+            return cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        // ================================================================
+        //  ACTUALIZAR UI DEL CARRITO
+        // ================================================================
+        function updateCartUI() {
+            const totalItems = getTotalItems();
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems === 0 ? 'none' : 'inline-block';
+
+            cartItemsList.innerHTML = '';
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                        <li class="cart-empty">
+                            <i class="fas fa-box-open"></i>
+                            Tu carrito está vacío
+                        </li>
+                    `;
+            } else {
+                cart.forEach(item => {
+                    const li = document.createElement('li');
+                    const info = document.createElement('div');
+                    info.className = 'item-info';
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'item-name';
+                    nameSpan.textContent = item.name;
+                    const variantSpan = document.createElement('span');
+                    variantSpan.className = 'item-variant';
+                    variantSpan.textContent = item.variant;
+                    const priceSpan = document.createElement('span');
+                    priceSpan.className = 'item-price';
+                    priceSpan.textContent = `Lps. ${item.price.toFixed(2)}`;
+                    info.append(nameSpan, variantSpan, priceSpan);
+
+                    const qtyDiv = document.createElement('div');
+                    qtyDiv.className = 'item-qty';
+                    const btnMinus = document.createElement('button');
+                    btnMinus.textContent = '−';
+                    btnMinus.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        removeFromCart(item.id, item.variant === 'Normal' ? 'normal' : 'doble');
+                    });
+                    const qtySpan = document.createElement('span');
+                    qtySpan.textContent = item.quantity;
+                    const btnPlus = document.createElement('button');
+                    btnPlus.textContent = '+';
+                    btnPlus.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        addToCart(item.id, item.variant === 'Normal' ? 'normal' : 'doble', item.price);
+                    });
+                    qtyDiv.append(btnMinus, qtySpan, btnPlus);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-item';
+                    removeBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteFromCart(item.id, item.variant === 'Normal' ? 'normal' : 'doble');
+                    });
+
+                    li.append(info, qtyDiv, removeBtn);
+                    cartItemsList.appendChild(li);
+                });
+            }
+            cartTotal.textContent = `Lps. ${getTotal().toFixed(2)}`;
+        }
+
+        // ================================================================
+        //  ABRIR / CERRAR CARRITO
+        // ================================================================
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        cartIcon.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
+
+        // ================================================================
+        //  MÉTODO DE PAGO - MOSTRAR/OCULTAR CAMPOS
+        // ================================================================
+        function updatePaymentUI() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            selectedPaymentMethod = method;
+            
+            // Resaltar label
+            labelEfectivo.classList.toggle('selected', method === 'efectivo');
+            labelDeposito.classList.toggle('selected', method === 'deposito');
+
+            // Mostrar/ocultar info de depósito
+            if (method === 'deposito') {
+                depositInfo.classList.add('active');
+                fileUpload.classList.add('active');
+            } else {
+                depositInfo.classList.remove('active');
+                fileUpload.classList.remove('active');
+                // Ocultar error si estaba visible
+                errorMsg.classList.remove('active');
+            }
+        }
+
+        // Eventos para los radio buttons
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', updatePaymentUI);
+        });
+
+        // Subir archivo - mostrar nombre
+        receiptInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                fileName.textContent = this.files[0].name;
+                fileName.classList.add('active');
+                // Ocultar error si había
+                errorMsg.classList.remove('active');
+            } else {
+                fileName.classList.remove('active');
+            }
+        });
+
+        // ================================================================
+        //  ACCIONES DEL CARRITO - MODAL DE PAGO
+        // ================================================================
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('El carrito está vacío.');
+                return;
+            }
+            // Mostrar modal con el total
+            const total = getTotal();
+            modalTotal.textContent = `Lps. ${total.toFixed(2)}`;
+            // Resetear UI del modal
+            radioEfectivo.checked = true;
+            updatePaymentUI();
+            errorMsg.classList.remove('active');
+            fileName.classList.remove('active');
+            receiptInput.value = ''; // limpiar input
+            paymentModal.classList.add('active');
+            closeCart();
+        });
+
+        // Cerrar modal
+        closePaymentModal.addEventListener('click', () => {
+            paymentModal.classList.remove('active');
+        });
+        paymentModal.addEventListener('click', (e) => {
+            if (e.target === paymentModal) {
+                paymentModal.classList.remove('active');
+            }
+        });
+
+        // Confirmar pedido
+        confirmPaymentBtn.addEventListener('click', () => {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            // Validar: si es depósito, debe haber subido archivo
+            if (method === 'deposito') {
+                if (!receiptInput.files || receiptInput.files.length === 0) {
+                    errorMsg.classList.add('active');
+                    return;
+                }
+                errorMsg.classList.remove('active');
+            }
+
+            // Construir mensaje
+            let mensaje = '✅ ¡Gracias por tu compra! ';
+            if (method === 'efectivo') {
+                mensaje += 'Pagas en efectivo al momento de la entrega.';
+            } else {
+                mensaje += 'Has elegido depósito/transferencia a Banco Atlántida cuenta 1001-2005-1972. ';
+                mensaje += `Comprobante adjunto: ${receiptInput.files[0].name}.`;
+            }
+            mensaje += ' Nos pondremos en contacto contigo para coordinar la entrega.';
+
+            alert(mensaje);
+            cart = [];
+            updateCartUI();
+            paymentModal.classList.remove('active');
+            closeCart();
+        });
+
+        // ================================================================
+        //  FILTROS
+        // ================================================================
+        function setFilter(filter) {
+            currentFilter = filter;
+            renderProducts(filter);
+            filterButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            Object.values(filterNavLinks).forEach(link => {
+                link.classList.remove('active');
+            });
+            if (filter === 'all') filterNavLinks.all.classList.add('active');
+            else if (filter === 'dama') filterNavLinks.dama.classList.add('active');
+            else if (filter === 'caballero') filterNavLinks.caballero.classList.add('active');
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+        });
+
+        filterNavLinks.all.addEventListener('click', () => setFilter('all'));
+        filterNavLinks.dama.addEventListener('click', () => setFilter('dama'));
+        filterNavLinks.caballero.addEventListener('click', () => setFilter('caballero'));
+
+        // ================================================================
+        //  INICIALIZAR
+        // ================================================================
+        renderProducts('all');
+        updateCartUI();
+        cartCount.style.display = 'none';
+        updatePaymentUI();
+
+        console.log('🛍️ Lociones Rivas Calix - Catálogo cargado con', products.length, 'productos.');
+    </script>
+</body>
+</html>
